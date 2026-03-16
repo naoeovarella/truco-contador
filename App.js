@@ -1,12 +1,68 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { Button } from 'react-native';
 
 export default function App() {
 
   const [contadorNos,setContadorNos] = useState(0);
   const [contadorEles,setContadorEles] = useState(0);
+  
+  function aumentarNosComLimite(pontos) {
+    const novoValor = contadorNos + pontos;
+    if (novoValor >= 12) {
+      setContadorNos(12);
+      setTimeout(() => {
+        setContadorNos(0);
+        setContadorEles(0);
+      }, 500);
+    } else {
+      setContadorNos(novoValor);
+    }
+  }
+
+  function aumentarElesComLimite(pontos) {
+    const novoValor = contadorEles + pontos;
+    if (novoValor >= 12) {
+      setContadorEles(12);
+      setTimeout(() => {
+        setContadorNos(0);
+        setContadorEles(0);
+      }, 500);
+    } else {
+      setContadorEles(novoValor);
+    }
+  }
+
+  function aumentarNosUnitario() {
+    if (contadorNos < 12) {
+      const novoValor = contadorNos + 1;
+      if (novoValor === 12) {
+        setContadorNos(12);
+        setTimeout(() => {
+          setContadorNos(0);
+          setContadorEles(0);
+        }, 500);
+      } else {
+        setContadorNos(novoValor);
+      }
+    }
+  }
+
+  function aumentarElesUnitario() {
+    if (contadorEles < 12) {
+      const novoValor = contadorEles + 1;
+      if (novoValor === 12) {
+        setContadorEles(12);
+        setTimeout(() => {
+          setContadorNos(0);
+          setContadorEles(0);
+        }, 500);
+      } else {
+        setContadorEles(novoValor);
+      }
+    }
+  }
   
   function diminuirNos(){
     if(contadorNos > 0){
@@ -28,12 +84,13 @@ export default function App() {
         <View style={styles.teamSection}>
           <Text style={styles.teamName}>Nós</Text>
           <Text style={styles.counter}>{contadorNos}</Text>
+          
           <View style={styles.buttonRow}>
             <View style={styles.buttonWrapper}>
               <Button
                 color="#28a745"
                 title="+"
-                onPress={() => setContadorNos(contadorNos + 1)}
+                onPress={aumentarNosUnitario}
               />
             </View>
             <View style={styles.buttonWrapper}>
@@ -44,17 +101,45 @@ export default function App() {
               />
             </View>
           </View>
+
+          <View style={styles.betsGrid}>
+            <TouchableOpacity 
+              style={[styles.betButton, { backgroundColor: '#1a8a7c' }]}
+              onPress={() => aumentarNosComLimite(3)}
+            >
+              <Text style={styles.betButtonText}>TRUCO</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.betButton, { backgroundColor: '#003d82' }]}
+              onPress={() => aumentarNosComLimite(6)}
+            >
+              <Text style={styles.betButtonText}>SEISSS</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.betButton, { backgroundColor: '#6b2d7d' }]}
+              onPress={() => aumentarNosComLimite(9)}
+            >
+              <Text style={styles.betButtonText}>NOVEEE</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.betButton, { backgroundColor: '#8b3a3a' }]}
+              onPress={() => aumentarNosComLimite(12)}
+            >
+              <Text style={styles.betButtonText}>DOZI</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         <View style={styles.teamSection}>
           <Text style={styles.teamName}>Eles</Text>
           <Text style={styles.counter}>{contadorEles}</Text>
+          
           <View style={styles.buttonRow}>
             <View style={styles.buttonWrapper}>
               <Button
                 color="#28a745"
                 title="+"
-                onPress={() => setContadorEles(contadorEles + 1)}
+                onPress={aumentarElesUnitario}
               />
             </View>
             <View style={styles.buttonWrapper}>
@@ -64,6 +149,33 @@ export default function App() {
                 onPress={diminuirEles}
               />
             </View>
+          </View>
+
+          <View style={styles.betsGrid}>
+            <TouchableOpacity 
+              style={[styles.betButton, { backgroundColor: '#1a8a7c' }]}
+              onPress={() => aumentarElesComLimite(3)}
+            >
+              <Text style={styles.betButtonText}>TRUCO</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.betButton, { backgroundColor: '#003d82' }]}
+              onPress={() => aumentarElesComLimite(6)}
+            >
+              <Text style={styles.betButtonText}>SEISSS</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.betButton, { backgroundColor: '#6b2d7d' }]}
+              onPress={() => aumentarElesComLimite(9)}
+            >
+              <Text style={styles.betButtonText}>NOVEEE</Text>
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={[styles.betButton, { backgroundColor: '#8b3a3a' }]}
+              onPress={() => aumentarElesComLimite(12)}
+            >
+              <Text style={styles.betButtonText}>DOZI</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
@@ -124,5 +236,33 @@ const styles = StyleSheet.create({
   },
   buttonWrapper: {
     minWidth: 50,
+  },
+  betsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginBottom: 16,
+    gap: 8,
+    width: '100%',
+  },
+  betButton: {
+    width: '48%',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  betButtonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  betPoints: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#666',
+    marginTop: 2,
   },
 });
