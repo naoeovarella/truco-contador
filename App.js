@@ -7,11 +7,14 @@ export default function App() {
 
   const [contadorNos,setContadorNos] = useState(0);
   const [contadorEles,setContadorEles] = useState(0);
+  const [vitoriasNos, setVitoriasNos] = useState(0);
+  const [vitoriasEles, setVitoriasEles] = useState(0);
   
   function aumentarNosComLimite(pontos) {
     const novoValor = contadorNos + pontos;
     if (novoValor >= 12) {
       setContadorNos(12);
+      setVitoriasNos(vitoriasNos + 1);
       setTimeout(() => {
         setContadorNos(0);
         setContadorEles(0);
@@ -25,6 +28,7 @@ export default function App() {
     const novoValor = contadorEles + pontos;
     if (novoValor >= 12) {
       setContadorEles(12);
+      setVitoriasEles(vitoriasEles + 1);
       setTimeout(() => {
         setContadorNos(0);
         setContadorEles(0);
@@ -39,6 +43,7 @@ export default function App() {
       const novoValor = contadorNos + 1;
       if (novoValor === 12) {
         setContadorNos(12);
+        setVitoriasNos(vitoriasNos + 1);
         setTimeout(() => {
           setContadorNos(0);
           setContadorEles(0);
@@ -54,6 +59,7 @@ export default function App() {
       const novoValor = contadorEles + 1;
       if (novoValor === 12) {
         setContadorEles(12);
+        setVitoriasEles(vitoriasEles + 1);
         setTimeout(() => {
           setContadorNos(0);
           setContadorEles(0);
@@ -84,7 +90,7 @@ export default function App() {
         <View style={styles.teamSection}>
           <Text style={styles.teamName}>Nós</Text>
           <Text style={styles.counter}>{contadorNos}</Text>
-          
+          <Text style={styles.winText}>Ganhou {vitoriasNos}</Text>
           <View style={styles.buttonRow}>
             <View style={styles.buttonWrapper}>
               <Button
@@ -133,7 +139,7 @@ export default function App() {
         <View style={styles.teamSection}>
           <Text style={styles.teamName}>Eles</Text>
           <Text style={styles.counter}>{contadorEles}</Text>
-          
+          <Text style={styles.winText}>Ganhou {vitoriasEles}</Text>
           <View style={styles.buttonRow}>
             <View style={styles.buttonWrapper}>
               <Button
@@ -226,8 +232,14 @@ const styles = StyleSheet.create({
   counter: {
     fontSize: 56,
     fontWeight: '700',
-    marginBottom: 20,
+    marginBottom: 4,
     color: '#333',
+  },
+  winText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#555',
+    marginBottom: 16,
   },
   buttonRow: {
     flexDirection: 'row',
