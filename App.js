@@ -5,33 +5,66 @@ import { Button } from 'react-native';
 
 export default function App() {
 
-  const [contador,setContador] = useState(1);
+  const [contadorNos,setContadorNos] = useState(0);
+  const [contadorEles,setContadorEles] = useState(0);
   
-  function diminuirContagem(){
-    if(contador > 0){
-    setContador(contador - 1);
+  function diminuirNos(){
+    if(contadorNos > 0){
+    setContadorNos(contadorNos - 1);
+    }
+  }
+
+  function diminuirEles(){
+    if(contadorEles > 0){
+    setContadorEles(contadorEles - 1);
     }
   }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Contador Truco</Text>
-      <Text style={styles.counter}>{contador}</Text>
+      <Text style={styles.appTitle}>Contador Truco</Text>
 
-      <View style={styles.buttonRow}>
-        <View style={styles.buttonWrapper}>
-          <Button
-            color="#28a745"
-            title="Aumentar"
-            onPress={() => setContador(contador + 1)}
-          />
+      <View style={styles.teamsContainer}>
+        <View style={styles.teamSection}>
+          <Text style={styles.teamName}>Nós</Text>
+          <Text style={styles.counter}>{contadorNos}</Text>
+          <View style={styles.buttonRow}>
+            <View style={styles.buttonWrapper}>
+              <Button
+                color="#28a745"
+                title="+"
+                onPress={() => setContadorNos(contadorNos + 1)}
+              />
+            </View>
+            <View style={styles.buttonWrapper}>
+              <Button
+                color="#dc3545"
+                title="-"
+                onPress={diminuirNos}
+              />
+            </View>
+          </View>
         </View>
-        <View style={styles.buttonWrapper}>
-          <Button
-            color="#dc3545"
-            title="Diminuir"
-            onPress={diminuirContagem}
-          />
+
+        <View style={styles.teamSection}>
+          <Text style={styles.teamName}>Eles</Text>
+          <Text style={styles.counter}>{contadorEles}</Text>
+          <View style={styles.buttonRow}>
+            <View style={styles.buttonWrapper}>
+              <Button
+                color="#28a745"
+                title="+"
+                onPress={() => setContadorEles(contadorEles + 1)}
+              />
+            </View>
+            <View style={styles.buttonWrapper}>
+              <Button
+                color="#dc3545"
+                title="-"
+                onPress={diminuirEles}
+              />
+            </View>
+          </View>
         </View>
       </View>
 
@@ -45,8 +78,33 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     padding: 16,
+    paddingTop: 32,
+  },
+  appTitle: {
+    fontSize: 32,
+    fontWeight: '700',
+    marginBottom: 32,
+    color: '#333',
+  },
+  teamsContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    width: '100%',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+  },
+  teamSection: {
+    alignItems: 'center',
+    flex: 1,
+    paddingHorizontal: 12,
+  },
+  teamName: {
+    fontSize: 24,
+    fontWeight: '600',
+    marginBottom: 12,
+    color: '#333',
   },
   title: {
     fontSize: 26,
@@ -54,16 +112,17 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   counter: {
-    fontSize: 68,
+    fontSize: 56,
     fontWeight: '700',
-    marginBottom: 24,
+    marginBottom: 20,
+    color: '#333',
   },
   buttonRow: {
     flexDirection: 'row',
-    marginTop: 16,
+    marginTop: 8,
+    gap: 8,
   },
   buttonWrapper: {
-    marginHorizontal: 12,
-    minWidth: 120,
+    minWidth: 50,
   },
 });
