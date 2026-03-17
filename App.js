@@ -9,6 +9,18 @@ export default function App() {
   const [contadorEles,setContadorEles] = useState(0);
   const [vitoriasNos, setVitoriasNos] = useState(0);
   const [vitoriasEles, setVitoriasEles] = useState(0);
+
+  function reiniciarPartida() {
+    setContadorNos(0);
+    setContadorEles(0);
+  }
+
+  function novoJogo() {
+    setContadorNos(0);
+    setContadorEles(0);
+    setVitoriasNos(0);
+    setVitoriasEles(0);
+  }
   
   function aumentarNosComLimite(pontos) {
     const novoValor = contadorNos + pontos;
@@ -186,6 +198,15 @@ export default function App() {
         </View>
       </View>
 
+      <View style={styles.footerButtons}>
+        <TouchableOpacity style={[styles.footerButton, { backgroundColor: '#2b2b2b' }]} onPress={reiniciarPartida}>
+          <Text style={styles.footerButtonText}>REINICIAR</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.footerButton, { backgroundColor: '#111111' }]} onPress={novoJogo}>
+          <Text style={styles.footerButtonText}>NOVO JOGO</Text>
+        </TouchableOpacity>
+      </View>
+
       <StatusBar style="auto" />
     </View>
   );
@@ -276,5 +297,24 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#666',
     marginTop: 2,
+  },
+  footerButtons: {
+    width: '100%',
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginTop: 24,
+    gap: 12,
+  },
+  footerButton: {
+    width: '80%',
+    paddingVertical: 14,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  footerButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });
